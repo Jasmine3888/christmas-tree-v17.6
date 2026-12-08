@@ -301,13 +301,13 @@
     ctx.globalAlpha = 1;
 
     // ground glow
-    const gg = ctx.createRadialGradient(cx, cy + unit * 1.02, 2, cx, cy + unit * 1.02, unit * 0.85);
-    gg.addColorStop(0, "rgba(60,170,130,0.13)");
-    gg.addColorStop(0.5, "rgba(35,105,105,0.05)");
+    const gg = ctx.createRadialGradient(cx, cy + unit * 1.16, 2, cx, cy + unit * 1.16, unit * 0.75);
+    gg.addColorStop(0, "rgba(55,150,120,0.10)");
+    gg.addColorStop(0.55, "rgba(30,90,95,0.04)");
     gg.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = gg;
     ctx.beginPath();
-    ctx.ellipse(cx, cy + unit * 1.02, unit * 1.02, unit * 0.10, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy + unit * 1.16, unit * 0.92, unit * 0.055, 0, 0, Math.PI * 2);
     ctx.fill();
 
     // project + sort
@@ -331,12 +331,7 @@
     }
     drawList.sort(function (a, b) { return b.z - a.z; });
 
-    // trunk
-    ctx.globalAlpha = 0.42;
-    ctx.fillStyle = "#140b04";
-    const tw = 0.030 * unit, th = 0.09 * unit;
-    ctx.fillRect(cx - tw / 2, cy + unit * 0.95, tw, th);
-    ctx.globalAlpha = 1;
+    // trunk (soft shadow under the tree, no hard edges)
 
     for (let i = 0; i < drawList.length; i++) {
       const d = drawList[i];
